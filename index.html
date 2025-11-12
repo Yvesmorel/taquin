@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="fr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Jeu de Taquin 3x3</title>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;700&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      /* Styles personnalisés pour le jeu */
+      :root {
+        --grid-size: 300px;
+        --tile-color: #444444; /* Tuiles sombres, mais plus claires que le fond */
+        --empty-color: #333333; /* Case vide très sombre */
+        --bg-color: #1a1a1a; /* Fond de l'application très sombre (presque noir) */
+        --font-color: #ffffff; /* Texte blanc sur tuiles sombres */
+        --shadow-light: rgba(
+          255,
+          255,
+          255,
+          0.05
+        ); /* Ombres claires sur fond sombre */
+        --shadow-dark: rgba(0, 0, 0, 0.8); /* Ombre de tuile très marquée */
+      }
+
+      body {
+        font-family: "Inter", sans-serif;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        min-height: 100vh;
+        background-color: var(--bg-color);
+        margin: 0;
+        padding: 20px;
+        color: #e0e0e0; /* Texte général clair */
+      }
+
+      .game-container {
+        background-color: #252525; /* Conteneur principal sombre */
+        padding: 25px;
+        border-radius: 15px;
+        box-shadow: 0 10px 30px var(--shadow-dark);
+        text-align: center;
+        max-width: 90%;
+      }
+
+      h1 {
+        color: #f0f0f0; /* Titre clair */
+        margin-bottom: 20px;
+        font-size: 1.8rem;
+      }
+
+      .taquin-grid {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        grid-template-rows: repeat(3, 1fr);
+        width: clamp(250px, 80vw, var(--grid-size));
+        height: clamp(250px, 80vw, var(--grid-size));
+        gap: 5px;
+        background-color: #000000; /* Fond de la grille noir */
+        padding: 5px;
+        border-radius: 10px;
+        margin: 0 auto 20px;
+        box-shadow: inset 0 0 10px var(--shadow-dark);
+      }
+
+      .tile {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 2rem;
+        font-weight: 700;
+        cursor: pointer;
+        border-radius: 8px;
+        transition: all 0.15s ease-in-out;
+        user-select: none;
+        box-shadow: 0 4px 8px var(--shadow-dark);
+      }
+
+      .tile-number {
+        background-color: var(--tile-color);
+        color: var(--font-color);
+        transform: translateZ(0);
+      }
+
+      .tile-number:hover {
+        opacity: 0.9;
+        transform: scale(1.05);
+        background-color: #555555;
+        box-shadow: 0 6px 12px var(--shadow-dark);
+      }
+
+      .tile-empty {
+        background-color: var(--empty-color);
+        pointer-events: none;
+        box-shadow: inset 0 0 5px var(--shadow-light);
+      }
+
+      .controls {
+        display: flex;
+        gap: 15px;
+        margin-top: 20px;
+        
+        width: auto;
+        height: auto;
+
+        align-items: center;
+      }
+
+      .button {
+        padding: 10px 20px;
+        font-size: 1rem;
+        font-weight: 700;
+        border: none;
+        border-radius: 50px;
+        cursor: pointer;
+        transition: background-color 0.2s, transform 0.1s, box-shadow 0.2s;
+        box-shadow: 0 4px 10px var(--shadow-dark);
+      }
+
+      #shuffle-btn {
+        background-color: #bbbbbb; /* Bouton gris clair */
+        color: #333333; /* Texte sombre sur bouton clair */
+      }
+
+      #resolve-btn {
+        background-color:#b933f7; /* Bouton gris clair */
+        color: #ffffff ; /* Texte sombre sur bouton clair */
+      }
+        #resolve-btn:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 6px 15px rgba(0, 0, 0, 0.4);
+      }
+      #shuffle-btn:hover {
+        background-color: #dedede;
+        transform: translateY(-2px);
+        box-shadow: 0 6px 15px rgba(0, 0, 0, 0.4);
+      }
+
+      #message {
+        margin-top: 15px;
+        font-size: 1.1rem;
+        font-weight: bold;
+        color: #cccccc; /* Message clair */
+        min-height: 25px;
+      }
+
+      .win {
+        color: #4caf50 !important; /* Vert de victoire */
+        animation: pulse 1s infinite alternate;
+      }
+
+      @keyframes pulse {
+        from {
+          transform: scale(1);
+          opacity: 1;
+        }
+        to {
+          transform: scale(1.05);
+          opacity: 0.8;
+        }
+      }
+
+      @media (max-width: 400px) {
+        .tile {
+          font-size: 1.5rem;
+        }
+        .taquin-grid {
+          width: 95vw;
+          height: 95vw;
+          max-width: var(--grid-size);
+          max-height: var(--grid-size);
+        }
+      }
+      .btn-container {
+        display: flex;
+        width: auto;
+        height: auto;
+        gap: 2px;
+        align-items: center;
+      }
+    </style>
+      <script src="designTaquin.js" defer>
+
+    </script>
+    <script src="takinWithBfs.js" defer>
+   
+    </script>
+  </head>
+  <body>
+    <div class="game-container">
+      <h1>Jeu de Taquin (3x3)</h1>
+
+      <!-- Conteneur de la grille -->
+      <div id="taquin-grid" class="taquin-grid">
+        <!-- Les tuiles seront insérées ici par JavaScript -->
+      </div>
+
+      <div id="message"></div>
+
+    
+        <div class="controls">
+          <button id="shuffle-btn" class="button" onclick="randomTaquin()">
+            Nouvelle Partie
+          </button>
+            <button id="resolve-btn" class="button" >
+            Resoudre
+          </button>
+        </div>
+
+       
+      </div>
+    </div>
+
+  
+
+  </body>
+</html>
